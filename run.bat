@@ -1,3 +1,9 @@
 @echo off
 cd /d "%~dp0"
-start "" .venv\Scripts\pythonw.exe -m fileconverter
+if not exist ".venv\Scripts\pythonw.exe" (
+    echo The virtual environment is missing.
+    echo Follow the setup steps in README.md first.
+    pause
+    exit /b 1
+)
+start "" ".venv\Scripts\pythonw.exe" -m fileconverter

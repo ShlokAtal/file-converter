@@ -79,6 +79,9 @@ class LocalStore:
             Path(stored_path).unlink(missing_ok=True)
         self._query("DELETE FROM files WHERE sha256 = ?", (sha256,))
 
+    def size_bytes(self) -> int:
+        return sum(path.stat().st_size for path in self.files_dir.iterdir() if path.is_file())
+
     def wipe(self) -> None:
         shutil.rmtree(self.files_dir, ignore_errors=True)
         self.files_dir.mkdir(parents=True, exist_ok=True)

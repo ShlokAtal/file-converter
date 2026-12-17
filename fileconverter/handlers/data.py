@@ -10,7 +10,7 @@ from fileconverter.registry import Registry, Route
 
 def read_csv_rows(src: Path) -> list[dict]:
     with open(src, newline="", encoding="utf-8-sig") as fh:
-        return list(csv.DictReader(fh))
+        return list(csv.DictReader(fh, restkey="extra_values", restval=""))
 
 
 def read_json_rows(src: Path) -> list[dict]:
@@ -51,7 +51,7 @@ def cell_value(value):
 def write_csv_rows(rows: list[dict], dst: Path) -> None:
     headers = collect_headers(rows)
     cleaned = [{key: cell_value(row.get(key)) for key in headers} for row in rows]
-    with open(dst, "w", newline="", encoding="utf-8") as fh:
+    with open(dst, "w", newline="", encoding="utf-8-sig") as fh:
         writer = csv.DictWriter(fh, fieldnames=headers)
         writer.writeheader()
         writer.writerows(cleaned)

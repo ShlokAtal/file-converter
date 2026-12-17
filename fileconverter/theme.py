@@ -10,6 +10,7 @@ LIGHT = {
     "background": "#f4f6fb",
     "card": "#ffffff",
     "surface": "#eef2f8",
+    "danger": "#b91c1c",
 }
 
 DARK = {
@@ -22,6 +23,7 @@ DARK = {
     "background": "#0f1420",
     "card": "#171e2e",
     "surface": "#1f2940",
+    "danger": "#f87171",
 }
 
 TEMPLATE = Template("""
@@ -40,32 +42,60 @@ QLabel#title {
 QLabel#subtitle, QLabel#muted {
     color: $muted;
 }
-QFrame#card {
-    background: $card;
-    border: 1px solid $border;
-    border-radius: 12px;
-}
 QLabel#sectionTitle {
     font-size: 11pt;
     font-weight: 600;
+}
+QLabel#hint {
+    color: $muted;
+}
+QLabel#hint[warning="true"] {
+    color: $danger;
 }
 QLabel#dropZone {
     background: $surface;
     border: 2px dashed $border;
     border-radius: 10px;
-    padding: 12px;
     color: $muted;
+    padding: 8px;
 }
 QLabel#dropZone[active="true"] {
     border-color: $accent;
     color: $accent;
 }
-QLabel#preview {
+QFrame#card {
+    background: $card;
+    border: 1px solid $border;
+    border-radius: 12px;
+}
+QListWidget {
     background: $surface;
     border: 1px solid $border;
-    border-radius: 10px;
+    border-radius: 8px;
+    padding: 4px;
+}
+QListWidget::item {
+    padding: 5px 6px;
+    border-radius: 4px;
+}
+QListWidget::item:selected {
+    background: $accent;
+    color: #ffffff;
+}
+QComboBox {
+    padding: 6px 10px;
+    border: 1px solid $border;
+    border-radius: 8px;
+    background: $card;
+    min-height: 20px;
+}
+QComboBox:disabled {
     color: $muted;
-    font-weight: 600;
+}
+QComboBox QAbstractItemView {
+    background: $card;
+    color: $text;
+    selection-background-color: $accent;
 }
 QPushButton {
     padding: 7px 14px;
@@ -79,23 +109,8 @@ QPushButton:hover {
 QPushButton:disabled {
     color: $muted;
 }
-QPushButton#toggle {
-    padding: 6px 12px;
-    background: $surface;
-}
-QPushButton#chip {
-    padding: 6px 16px;
-    border-radius: 15px;
-    background: $surface;
-    font-weight: 600;
-}
-QPushButton#chip:checked {
-    background: $accent;
-    border-color: $accent;
-    color: #ffffff;
-}
 QPushButton#primary {
-    padding: 10px 26px;
+    padding: 9px 26px;
     border: none;
     border-radius: 8px;
     background: $accent;
@@ -125,13 +140,40 @@ QCheckBox::indicator:checked {
 }
 QProgressBar {
     border: none;
-    border-radius: 3px;
+    border-radius: 4px;
     background: $surface;
-    max-height: 6px;
+    color: $text;
+    text-align: center;
+    min-height: 18px;
 }
 QProgressBar::chunk {
     background: $accent;
-    border-radius: 3px;
+    border-radius: 4px;
+}
+QMenuBar {
+    background: $card;
+    color: $text;
+    border-bottom: 1px solid $border;
+}
+QMenuBar::item {
+    background: transparent;
+    color: $text;
+    padding: 4px 10px;
+}
+QMenuBar::item:selected {
+    background: $surface;
+}
+QMenu {
+    background: $card;
+    color: $text;
+    border: 1px solid $border;
+}
+QMenu::item {
+    color: $text;
+    padding: 6px 18px;
+}
+QMenu::item:selected {
+    background: $surface;
 }
 QStatusBar {
     color: $muted;

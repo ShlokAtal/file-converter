@@ -41,11 +41,16 @@ class Registry:
         src = normalize_ext(src_ext)
         return sorted(dst for (s, dst) in self._routes if s == src)
 
+    def input_formats(self) -> list[str]:
+        return sorted({src for (src, _) in self._routes})
+
 
 def default_registry() -> Registry:
-    from fileconverter.handlers import data, images
+    from fileconverter.handlers import data, documents, images, media
 
     registry = Registry()
     images.register(registry)
     data.register(registry)
+    documents.register(registry)
+    media.register(registry)
     return registry
